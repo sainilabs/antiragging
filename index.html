@@ -317,11 +317,6 @@
       <label for="address">Address (State)</label>
       <input id="address" class="caps" placeholder="Address" />
 
-      <div class="refbox">
-        <span>Reference Number: <b id="refDisplay">Auto-generated</b></span>
-        <button class="link" onclick="newRef()">Regenerate</button>
-      </div>
-
       <button class="btn" onclick="generatePDF()">SUBMIT &amp; DOWNLOAD UNDERTAKING</button>
       </div>
     </div>
@@ -367,14 +362,6 @@
 </footer>
 
 <script>
-let currentRef = "";
-
-function newRef() {
-  // 8-digit random reference number (hidden, used only in the PDF)
-  currentRef = String(Math.floor(10000000 + Math.random() * 90000000));
-}
-newRef();
-
 function generatePDF() {
   const name = (document.getElementById("studentName").value || "________").toUpperCase();
   const father = (document.getElementById("fatherName").value || "________").toUpperCase();
@@ -390,12 +377,6 @@ function generatePDF() {
   const maxW = pageW - marginL - marginR;
 
   // ---------- helpers ----------
-  function refHeader() {
-    doc.setFont("times", "normal");
-    doc.setFontSize(12);
-    doc.text("Reference Number " + currentRef, marginL, 60);
-  }
-
   function title(txt) {
     doc.setFont("times", "bold");
     doc.setFontSize(15);
@@ -428,7 +409,6 @@ function generatePDF() {
   }
 
   // ================= PAGE 1 : STUDENT =================
-  refHeader();
   title("ANTIRAGGING UNDERTAKING BY THE STUDENT");
 
   let y = 130;
@@ -456,7 +436,6 @@ function generatePDF() {
 
   // ================= PAGE 2 : PARENT / GUARDIAN =================
   doc.addPage();
-  refHeader();
   title("UNDERTAKING BY PARENT/GUARDIAN");
 
   y = 130;
@@ -489,9 +468,7 @@ function generatePDF() {
   bold("Signature of Deponent ___________________________", y);
 
   const safeName = name.replace(/[^A-Za-z0-9]+/g, "_");
-  doc.save("AntiRagging_" + safeName + "_" + currentRef + ".pdf");
-
-  newRef();
+  doc.save("AntiRagging_" + safeName + ".pdf");
 }
 </script>
 </body>
