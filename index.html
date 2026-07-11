@@ -104,8 +104,63 @@
   .banner h3 { font-size: 22px; font-weight: 700; }
   .banner p { font-size: 14px; opacity: 0.9; margin-top: 4px; }
 
+  /* ---------- Layout (side panels + form) ---------- */
+  .layout {
+    max-width: 1200px;
+    margin: 26px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  .side {
+    background: #fff;
+    border: 1px solid #dde3ec;
+    border-radius: 8px;
+    box-shadow: 0 3px 14px rgba(11,61,145,0.06);
+    overflow: hidden;
+  }
+  .side h4 {
+    background: #0b3d91;
+    color: #fff;
+    font-size: 14px;
+    padding: 11px 16px;
+  }
+  .side .side-in { padding: 14px 16px; font-size: 13px; color: #444; }
+  .side ul { margin: 0; padding-left: 18px; }
+  .side li { margin-bottom: 8px; }
+
+  .helpcard {
+    background: #b71c1c;
+    color: #fff;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .helpcard .lbl { font-size: 13px; opacity: 0.9; }
+  .helpcard .big { font-size: 22px; font-weight: 800; margin: 4px 0; }
+  .helpcard .mail { font-size: 12px; }
+
+  .slogan {
+    background: linear-gradient(135deg, #0b3d91, #12508f);
+    color: #fff;
+    border-radius: 8px;
+    padding: 18px 16px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 16px;
+    margin-top: 18px;
+  }
+  .slogan span { display: block; font-size: 12px; font-weight: 400; opacity: 0.9; margin-top: 6px; }
+
   /* ---------- Form card ---------- */
-  .wrap { max-width: 720px; margin: 26px auto; padding: 0 16px; }
+  .wrap { padding: 0; }
   .card {
     background: #fff;
     border: 1px solid #dde3ec;
@@ -223,9 +278,29 @@
   <p>To be filled by the student and parent / guardian as per UGC Regulations, 2009</p>
 </div>
 
-<div class="wrap" id="form">
-  <div class="card">
-    <div class="card-head">Fill Your Anti-Ragging Undertaking</div>
+<div class="layout" id="form">
+
+  <!-- LEFT PANEL -->
+  <aside>
+    <div class="side">
+      <h4>What is Ragging?</h4>
+      <div class="side-in">
+        Any act that causes physical or mental harm, teasing, humiliation, or forces a
+        student to do something they would not normally do &mdash; is ragging.
+        It is a punishable offence under UGC Regulations, 2009.
+      </div>
+    </div>
+
+    <div class="slogan">
+      SAY NO TO RAGGING
+      <span>Report it. Stop it. Save a life.</span>
+    </div>
+  </aside>
+
+  <!-- CENTER FORM -->
+  <div class="wrap">
+    <div class="card">
+      <div class="card-head">Fill Your Anti-Ragging Undertaking</div>
     <div class="card-body">
       <label for="studentName">Student Name <span class="req">*</span></label>
       <input id="studentName" class="caps" placeholder="Name" />
@@ -248,8 +323,42 @@
       </div>
 
       <button class="btn" onclick="generatePDF()">SUBMIT &amp; DOWNLOAD UNDERTAKING</button>
+      </div>
     </div>
   </div>
+
+  <!-- RIGHT PANEL -->
+  <aside>
+    <div class="helpcard">
+      <div class="lbl">24x7 National Anti-Ragging Helpline</div>
+      <div class="big">1800-180-5522</div>
+      <div class="mail">helpline@antiragging.in</div>
+    </div>
+
+    <div class="side">
+      <h4>Punishment for Ragging</h4>
+      <div class="side-in">
+        <ul>
+          <li>Suspension or expulsion from the institution</li>
+          <li>Debarment from other institutions</li>
+          <li>Cancellation of admission</li>
+          <li>Fine and imprisonment under penal law</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="side" style="margin-top:18px;">
+      <h4>If You Face Ragging</h4>
+      <div class="side-in">
+        <ul>
+          <li>Call the 24x7 toll-free helpline immediately</li>
+          <li>Inform your Anti-Ragging Committee / warden</li>
+          <li>Do not stay silent &mdash; speak up</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
 </div>
 
 <footer>
