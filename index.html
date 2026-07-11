@@ -141,6 +141,8 @@
     background: #fff;
   }
   input:focus, select:focus { outline: none; border-color: #0b3d91; box-shadow: 0 0 0 3px rgba(11,61,145,0.12); }
+  .caps { text-transform: uppercase; }
+  .caps::placeholder { text-transform: none; }
   .refbox {
     margin-top: 18px;
     background: #eef4ff;
@@ -226,10 +228,10 @@
     <div class="card-head">Fill Your Anti-Ragging Undertaking</div>
     <div class="card-body">
       <label for="studentName">Student Name <span class="req">*</span></label>
-      <input id="studentName" placeholder="Name" />
+      <input id="studentName" class="caps" placeholder="Name" />
 
       <label for="fatherName">Father / Mother / Guardian Name <span class="req">*</span></label>
-      <input id="fatherName" placeholder="Name" />
+      <input id="fatherName" class="caps" placeholder="Name" />
 
       <label for="collegeName">College / Institution <span class="req">*</span></label>
       <select id="collegeName">
@@ -238,7 +240,7 @@
       </select>
 
       <label for="address">Address (State)</label>
-      <input id="address" placeholder="Address" />
+      <input id="address" class="caps" placeholder="Address" />
 
       <div class="refbox">
         <span>Reference Number: <b id="refDisplay">Auto-generated</b></span>
