@@ -3,115 +3,264 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Anti-Ragging Undertaking PDF Generator</title>
+<title>National Anti-Ragging Monitoring Agency</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: #f0f2f5;
-    margin: 0;
-    padding: 24px;
-    color: #1a1a1a;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: #eef1f6;
+    color: #222;
+    line-height: 1.5;
   }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    background: #0b3d91;
+    color: #fff;
+    font-size: 13px;
+    padding: 6px 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .topbar a { color: #ffd54a; text-decoration: none; }
+
+  /* ---------- Scrolling red strip ---------- */
+  .scroller {
+    background: #d64545;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .scroller span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 22s linear infinite;
+  }
+  .scroller:hover span { animation-play-state: paused; }
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    background: #fff;
+    border-bottom: 3px solid #0b3d91;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .emblem {
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    background: #0b3d91;
+    color: #ffd54a;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12px; text-align: center;
+    flex-shrink: 0;
+  }
+  .head-titles h1 { font-size: 20px; color: #0b3d91; font-weight: 700; }
+  .head-titles h2 { font-size: 14px; color: #b71c1c; font-weight: 600; }
+  .head-titles p { font-size: 12px; color: #555; }
+  .helpline {
+    margin-left: auto;
+    text-align: right;
+    font-size: 12px;
+    color: #444;
+  }
+  .helpline .num { font-size: 18px; font-weight: 700; color: #b71c1c; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    background: #12508f;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 11px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  nav a.active, nav a:hover { background: #0b3d91; }
+
+  /* ---------- Banner ---------- */
+  .banner {
+    background: linear-gradient(135deg, #0b3d91, #12508f);
+    color: #fff;
+    text-align: center;
+    padding: 26px 16px;
+  }
+  .banner h3 { font-size: 22px; font-weight: 700; }
+  .banner p { font-size: 14px; opacity: 0.9; margin-top: 4px; }
+
+  /* ---------- Form card ---------- */
+  .wrap { max-width: 720px; margin: 26px auto; padding: 0 16px; }
   .card {
-    max-width: 560px;
-    margin: 0 auto;
     background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    padding: 28px 32px 32px;
-  }
-  h1 { font-size: 20px; margin: 0 0 4px; }
-  .sub { color: #666; font-size: 13px; margin: 0 0 20px; }
-  label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 5px; }
-  input {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #d0d0d0;
+    border: 1px solid #dde3ec;
     border-radius: 8px;
-    font-size: 14px;
+    box-shadow: 0 3px 14px rgba(11,61,145,0.08);
+    overflow: hidden;
   }
-  select {
+  .card-head {
+    background: #0b3d91;
+    color: #fff;
+    padding: 14px 22px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .card-body { padding: 22px 26px 28px; }
+  .note {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #7a5c00;
+    margin-bottom: 20px;
+  }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 5px; color: #333; }
+  label .req { color: #b71c1c; }
+  input, select {
     width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #d0d0d0;
-    border-radius: 8px;
+    padding: 11px 12px;
+    border: 1px solid #c7cfdb;
+    border-radius: 6px;
     font-size: 14px;
     background: #fff;
   }
-  input:focus, select:focus { outline: none; border-color: #4a7bff; box-shadow: 0 0 0 3px rgba(74,123,255,0.15); }
+  input:focus, select:focus { outline: none; border-color: #0b3d91; box-shadow: 0 0 0 3px rgba(11,61,145,0.12); }
   .refbox {
     margin-top: 18px;
-    background: #f7f9ff;
-    border: 1px dashed #b9c8ff;
-    border-radius: 8px;
-    padding: 10px 12px;
+    background: #eef4ff;
+    border: 1px dashed #9db8e8;
+    border-radius: 6px;
+    padding: 11px 14px;
     font-size: 13px;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
-  .refbox b { font-family: monospace; font-size: 15px; }
+  .refbox b { font-family: monospace; font-size: 16px; color: #0b3d91; }
+  .link {
+    background: none; color: #0b3d91; border: none; cursor: pointer;
+    font-size: 12px; text-decoration: underline; padding: 0;
+  }
   .btn {
-    margin-top: 22px;
+    margin-top: 24px;
     width: 100%;
-    padding: 13px;
+    padding: 14px;
     border: none;
-    border-radius: 8px;
-    background: #2d6cdf;
+    border-radius: 6px;
+    background: #b71c1c;
     color: #fff;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
+    letter-spacing: 0.3px;
   }
-  .btn:hover { background: #2258bd; }
-  .link {
-    background: none;
-    color: #2d6cdf;
-    border: none;
-    cursor: pointer;
+  .btn:hover { background: #9c1616; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: #0b3d91;
+    color: #cdd7ea;
+    text-align: center;
     font-size: 12px;
-    text-decoration: underline;
-    padding: 0;
+    padding: 18px 16px;
+    margin-top: 30px;
   }
+  footer .num { color: #ffd54a; font-weight: 600; }
 </style>
 </head>
 <body>
-<div class="card">
-  <h1>Anti-Ragging Undertaking Generator</h1>
-  <p class="sub">Fill the details and download the PDF. Reference number is generated randomly each time.</p>
 
-  <label for="studentName">Student Name</label>
-  <input id="studentName" placeholder="Name" />
-
-  <label for="fatherName">Father / Mother / Guardian Name</label>
-  <input id="fatherName" placeholder="Name" />
-
-  <label for="collegeName">College Name</label>
-  <select id="collegeName">
-    <option value="Govt. College Mohindergarh.">Govt. College Mohindergarh.</option>
-    <option value="G.C. for Women M.Garh.">G.C. for Women M.Garh.</option>
-  </select>
-
-  <label for="address">Address (State)</label>
-  <input id="address" placeholder="Address" />
-
-  <div class="refbox">
-    <span>Reference Number: <b id="refDisplay">--------</b></span>
-    <button class="link" onclick="newRef()">Regenerate</button>
-  </div>
-
-  <button class="btn" onclick="generatePDF()">Generate & Download PDF</button>
+<div class="topbar">
+  <span>Government of India | Ministry of Education | University Grants Commission (UGC)</span>
+  <span>24x7 Toll Free: <a href="tel:18001805522">1800-180-5522</a> | <a href="mailto:helpline@antiragging.in">helpline@antiragging.in</a></span>
 </div>
+
+<div class="scroller">
+  <span>Click Here - To Fill Compliance form of your Universities/ Colleges/ Institutes in response to Anti-Ragging Regulation - 2009 (TO BE FILLED BY THE UNIVERSITIES/ COLLEGES/ INSTITUTIONS ONLY).</span>
+</div>
+
+<header>
+  <div class="emblem">UGC</div>
+  <div class="head-titles">
+    <h1>National Anti-Ragging Monitoring Agency</h1>
+    <h2>Say No To Ragging</h2>
+    <p>Centre for Youth (C4Y) &middot; In association with UGC, Government of India</p>
+  </div>
+  <div class="helpline">
+    <div>24x7 Anti-Ragging Helpline</div>
+    <div class="num">1800-180-5522</div>
+  </div>
+</header>
+
+<nav>
+  <a href="#" class="active">Home</a>
+  <a href="#form">Fill Undertaking</a>
+  <a href="#">Fill Compliance</a>
+  <a href="#">Register Complaint</a>
+  <a href="#">Download Undertaking</a>
+</nav>
+
+<div class="banner">
+  <h3>Anti-Ragging Undertaking</h3>
+  <p>To be filled by the student and parent / guardian as per UGC Regulations, 2009</p>
+</div>
+
+<div class="wrap" id="form">
+  <div class="card">
+    <div class="card-head">Fill Your Anti-Ragging Undertaking</div>
+    <div class="card-body">
+      <label for="studentName">Student Name <span class="req">*</span></label>
+      <input id="studentName" placeholder="Name" />
+
+      <label for="fatherName">Father / Mother / Guardian Name <span class="req">*</span></label>
+      <input id="fatherName" placeholder="Name" />
+
+      <label for="collegeName">College / Institution <span class="req">*</span></label>
+      <select id="collegeName">
+        <option value="Govt. College Mohindergarh.">Govt. College Mohindergarh.</option>
+        <option value="G.C. for Women M.Garh.">G.C. for Women M.Garh.</option>
+      </select>
+
+      <label for="address">Address (State)</label>
+      <input id="address" placeholder="Address" />
+
+      <div class="refbox">
+        <span>Reference Number: <b id="refDisplay">Auto-generated</b></span>
+        <button class="link" onclick="newRef()">Regenerate</button>
+      </div>
+
+      <button class="btn" onclick="generatePDF()">SUBMIT &amp; DOWNLOAD UNDERTAKING</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  National Anti-Ragging Helpline &nbsp;&middot;&nbsp; <span class="num">1800-180-5522</span> &nbsp;&middot;&nbsp; helpline@antiragging.in<br />
+  UGC Regulations on Curbing the Menace of Ragging in Higher Educational Institutions, 2009
+</footer>
 
 <script>
 let currentRef = "";
 
 function newRef() {
-  // 8-digit random reference number
+  // 8-digit random reference number (hidden, used only in the PDF)
   currentRef = String(Math.floor(10000000 + Math.random() * 90000000));
-  document.getElementById("refDisplay").textContent = currentRef;
 }
 newRef();
 
@@ -142,7 +291,6 @@ function generatePDF() {
     doc.text(txt, pageW / 2, 95, { align: "center" });
   }
 
-  // numbered / plain paragraph writer
   function para(num, textLines, y) {
     doc.setFont("times", "normal");
     doc.setFontSize(11.5);
@@ -211,7 +359,6 @@ function generatePDF() {
   y += 6;
   y = bold("DECLARED ON _______________________", y);
   y += 10;
-  // two columns: Signature of Deponent  |  Address
   doc.setFont("times", "bold");
   doc.setFontSize(12);
   doc.text("Signature of Deponent", marginL, y);
@@ -230,11 +377,9 @@ function generatePDF() {
   y += 24;
   bold("Signature of Deponent ___________________________", y);
 
-  // save
   const safeName = name.replace(/[^A-Za-z0-9]+/g, "_");
   doc.save("AntiRagging_" + safeName + "_" + currentRef + ".pdf");
 
-  // fresh reference for next generation
   newRef();
 }
 </script>
