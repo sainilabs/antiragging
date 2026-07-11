@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anti-Ragging Undertaking PDF Generator</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f0f2f5;
+    margin: 0;
+    padding: 24px;
+    color: #1a1a1a;
+  }
+  .card {
+    max-width: 560px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    padding: 28px 32px 32px;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #666; font-size: 13px; margin: 0 0 20px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 5px; }
+  input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+  }
+  input:focus, select:focus { outline: none; border-color: #4a7bff; box-shadow: 0 0 0 3px rgba(74,123,255,0.15); }
+  .refbox {
+    margin-top: 18px;
+    background: #f7f9ff;
+    border: 1px dashed #b9c8ff;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .refbox b { font-family: monospace; font-size: 15px; }
+  .btn {
+    margin-top: 22px;
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #2d6cdf;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: #2258bd; }
+  .link {
+    background: none;
+    color: #2d6cdf;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    text-decoration: underline;
+    padding: 0;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Anti-Ragging Undertaking Generator</h1>
+  <p class="sub">Fill the details and download the PDF. Reference number is generated randomly each time.</p>
+
+  <label for="studentName">Student Name</label>
+  <input id="studentName" placeholder="Name" />
+
+  <label for="fatherName">Father / Mother / Guardian Name</label>
+  <input id="fatherName" placeholder="Name" />
+
+  <label for="collegeName">College Name</label>
+  <select id="collegeName">
+    <option value="Govt. College Mohindergarh.">Govt. College Mohindergarh.</option>
+    <option value="G.C. for Women M.Garh.">G.C. for Women M.Garh.</option>
+  </select>
+
+  <label for="address">Address (State)</label>
+  <input id="address" placeholder="Address" />
+
+  <div class="refbox">
+    <span>Reference Number: <b id="refDisplay">--------</b></span>
+    <button class="link" onclick="newRef()">Regenerate</button>
+  </div>
+
+  <button class="btn" onclick="generatePDF()">Generate & Download PDF</button>
+</div>
+
+<script>
+let currentRef = "";
+
+function newRef() {
+  // 8-digit random reference number
+  currentRef = String(Math.floor(10000000 + Math.random() * 90000000));
+  document.getElementById("refDisplay").textContent = currentRef;
+}
+newRef();
+
+function generatePDF() {
+  const name = (document.getElementById("studentName").value || "________").toUpperCase();
+  const father = (document.getElementById("fatherName").value || "________").toUpperCase();
+  const college = document.getElementById("collegeName").value || "________";
+  const address = (document.getElementById("address").value || "________").toUpperCase();
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: "pt", format: "a4" });
+
+  const pageW = doc.internal.pageSize.getWidth();
+  const marginL = 56;
+  const marginR = 56;
+  const maxW = pageW - marginL - marginR;
+
+  // ---------- helpers ----------
+  function refHeader() {
+    doc.setFont("times", "normal");
+    doc.setFontSize(12);
+    doc.text("Reference Number " + currentRef, marginL, 60);
+  }
+
+  function title(txt) {
+    doc.setFont("times", "bold");
+    doc.setFontSize(15);
+    doc.text(txt, pageW / 2, 95, { align: "center" });
+  }
+
+  // numbered / plain paragraph writer
+  function para(num, textLines, y) {
+    doc.setFont("times", "normal");
+    doc.setFontSize(11.5);
+    const indent = num ? marginL + 22 : marginL;
+    const width = num ? maxW - 22 : maxW;
+    if (num) doc.text(num + ".", marginL, y);
+    const wrapped = doc.splitTextToSize(textLines, width);
+    doc.text(wrapped, indent, y);
+    return y + wrapped.length * 15 + 10;
+  }
+
+  function bold(txt, y) {
+    doc.setFont("times", "bold");
+    doc.setFontSize(12);
+    doc.text(txt, marginL, y);
+    return y + 24;
+  }
+
+  function plain(txt, y) {
+    doc.setFont("times", "normal");
+    doc.setFontSize(11.5);
+    doc.text(txt, marginL, y);
+    return y + 22;
+  }
+
+  // ================= PAGE 1 : STUDENT =================
+  refHeader();
+  title("ANTIRAGGING UNDERTAKING BY THE STUDENT");
+
+  let y = 130;
+  y = para("1", "I, " + name + " s/o - d/o Mr./Mrs./Ms " + father + " , having been admitted to " + college + " , have received a copy of the UGC regulations on Curbing the menace of Ragging in Higher Educational Institutions, 2009, (hereinafter called the \u201CRegulations\u201D) carefully read and fully understood the provisions contained in the said Regulations.", y);
+  y = para("2", "I have, in particular, perused clause 3 of the Regulations and am aware as to what constitutes ragging.", y);
+  y = para("3", "I have also, in particular, perused clause 7 and clause 9.1 of the Regulation and am fully aware of the penal and administrative action that is liable to be taken against me in case I am found guilty of or abetting ragging, actively or passively, or being part of a conspiracy to promote ragging.", y);
+  y = para("4", "I hereby solemnly aver and undertake that:-\nI will not indulge in any behavior or act that may be constituted as ragging under clause 3 of the Regulations.\nI will not participate in or abet or propagate through any act of commission or omission that may be constituted as ragging under clause 3 of the Regulations.", y);
+  y = para("5", "I hereby affirm that, if found guilty of ragging, I am liable for punishment according to clause 9.1 of the Regulations, without prejudice to any other criminal action that may be taken against me under any penal law or any law for the time being in force.", y);
+  y = para("6", "I hereby declare that I have not been expelled or debarred from admission in any institution in the country on account of being found guilty of, abetting or being part of a conspiracy to promote, ragging; and further affirm that, in case the declaration is found to be untrue, I am aware that my admission is liable to be cancelled.", y);
+
+  y += 6;
+  y = bold("DECLARED ON _______________________", y);
+  y += 6;
+  y = bold("Signature of Deponent", y);
+  y += 4;
+  y = plain(name, y);
+  y += 6;
+  y = bold("VERIFICATION", y);
+  y += 4;
+  y = para(null, "Verified that the contents of this affidavit are true to the best of my knowledge and no part of the affidavit is false and nothing has been concealed or misstated therein.", y);
+  y += 20;
+  y = plain("Verified at __________________ On ______________________", y);
+  y += 24;
+  bold("Signature of Deponent ___________________________", y);
+
+  // ================= PAGE 2 : PARENT / GUARDIAN =================
+  doc.addPage();
+  refHeader();
+  title("UNDERTAKING BY PARENT/GUARDIAN");
+
+  y = 130;
+  y = para("1", "I, Mr./Mrs./Ms. " + father + " father/ mother/ guardian of " + name + " having been admitted to " + college + " , have received a copy of the UGC regulations on Curbing the menace of Ragging in Higher Educational Institutions, 2009, (hereinafter called the \u201CRegulations\u201D) carefully read and fully understood the provisions contained in the said Regulations", y);
+  y = para("2", "I have, in particular, perused clause 3 of the Regulations and am aware as to what constitutes ragging.", y);
+  y = para("3", "I have also, in particular, perused clause 7 and clause 9.1 of the Regulations and am fully aware of the penal and administrative action that is liable to be taken against my ward in case he/she is found guilty or abetting ragging, actively or passively, or being part of a conspiracy to promote ragging.", y);
+  y = para("4", "I hereby solemnly aver and undertake that:-\nMy ward will not indulge in any behavior or act that may be constituted as ragging under clause 3 of the Regulations.\nMy ward will not participate in or abet or propagate through any act of commission or omission that may be constituted as ragging under clause 3 of the Regulations.", y);
+  y = para("5", "I hereby affirm that, if found guilty of ragging, my ward is liable for punishment according to clause 9.1 of the Regulations, without prejudice to any other criminal action that may be taken against my ward under any penal law or any law for the time being in force.", y);
+  y = para("6", "I hereby declare that my ward has not been expelled or debarred from admission in any institution in the country on account of being found guilty of, abetting or being part of a conspiracy to promote, ragging; and further affirm that, in case the declaration is found to be untrue, I am aware that my admission my ward is liable to be cancelled.", y);
+
+  y += 6;
+  y = bold("DECLARED ON _______________________", y);
+  y += 10;
+  // two columns: Signature of Deponent  |  Address
+  doc.setFont("times", "bold");
+  doc.setFontSize(12);
+  doc.text("Signature of Deponent", marginL, y);
+  doc.text("Address", marginL + 300, y);
+  y += 24;
+  doc.setFont("times", "normal");
+  doc.setFontSize(11.5);
+  doc.text(father, marginL, y);
+  doc.text(address, marginL + 300, y);
+  y += 30;
+  y = bold("VERIFICATION", y);
+  y += 4;
+  y = para(null, "Verified that the contents of this affidavit are true to the best of my knowledge and no part of the affidavit is false and nothing has been concealed or misstated therein.", y);
+  y += 20;
+  y = plain("Verified at __________________ On ______________________", y);
+  y += 24;
+  bold("Signature of Deponent ___________________________", y);
+
+  // save
+  const safeName = name.replace(/[^A-Za-z0-9]+/g, "_");
+  doc.save("AntiRagging_" + safeName + "_" + currentRef + ".pdf");
+
+  // fresh reference for next generation
+  newRef();
+}
+</script>
+</body>
+</html>
